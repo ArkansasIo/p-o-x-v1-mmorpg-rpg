@@ -10,4 +10,8 @@ class Zone:
 
     def tick(self):
         # Authoritative simulation: movement, NPC AI, combat
-        pass
+        for entity in self.entities:
+            if hasattr(entity, 'ai_profile'):
+                entity.ai_profile.tick(self)
+            # TODO: Add movement and combat resolution
+        # Publish state changes to subscribers

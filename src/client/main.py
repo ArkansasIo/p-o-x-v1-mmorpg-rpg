@@ -3,7 +3,8 @@
 
 def main():
     print("POX MMORPG Client starting...")
-    # TODO: Implement GUI loop
+    from src.client.gui import start_gui
+    start_gui()
 
 if __name__ == "__main__":
     main()

@@ -14,5 +14,10 @@ star_systems = [
 # ... Add planets, moons, zones, POIs, travel nodes/edges
 
 def seed_universe():
-    # TODO: Insert universe data into Postgres
-    pass
+    # Insert universe data into Postgres
+    from src.db.session import SessionLocal
+    session = SessionLocal()
+    # Example: Insert sectors
+    for sector in sectors:
+        session.execute("INSERT INTO sectors (id, name, coord_x, coord_y, security_level, description) VALUES (:id, :name, :coord_x, :coord_y, :security_level, :description)", sector)
+    session.commit()
